@@ -1,16 +1,29 @@
-# React + Vite
+# Cherry Bloom
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Publicar en Netlify
 
-Currently, two official plugins are available:
+El sitio usa Netlify Functions para la API de administración y Netlify Blobs
+para guardar productos y ventas. No necesita MySQL ni una API alojada en
+`localhost` una vez publicado.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Importa este repositorio en Netlify.
+2. Deja el directorio base como la raíz del repositorio. La configuración de
+   compilación y publicación está en `netlify.toml`.
+3. Publica el sitio. Netlify compilará `frontend/` y desplegará la función
+   `frontend/netlify/functions/api.mjs`.
 
-## React Compiler
+La API crea el almacén de Netlify Blobs al usarlo por primera vez. Los datos
+se guardan en la cuenta del sitio y no se comparten con el MySQL local. Si
+tenías datos previos en MySQL, tendrás que volver a registrarlos; el despliegue
+no los migra automáticamente.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+El panel de administración se mantiene público, como se solicitó. Cualquier
+visitante puede registrar, editar y eliminar productos y ventas. Para un sitio
+real se recomienda restringirlo antes de publicar.
 
-## Expanding the ESLint configuration
+## Desarrollo local
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+`npm run dev` inicia Vite. El proxy `/api` apunta al backend Express local en
+`http://localhost:3000`, por lo que este modo de desarrollo sigue requiriendo
+el backend y su configuración local de base de datos. El sitio publicado usa
+Netlify Functions y no utiliza ese backend.

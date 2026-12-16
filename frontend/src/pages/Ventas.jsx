@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:3000/api";
+const API = "/api";
 
 function fechaActual() {
   const hoy = new Date();
