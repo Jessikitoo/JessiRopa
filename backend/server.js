@@ -12,7 +12,11 @@ const ventasRoutes = require('./routes/ventas');
 
 const app = express();
 
-app.use(cors());
+// CONFIGURAR CORS PARA NETLIFY
+app.use(cors({
+    origin: 'https://cherry-jesikito.netlify.app'
+}));
+
 app.use(express.json());
 
 // PAGINA PRINCIPAL
