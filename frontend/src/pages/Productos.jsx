@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-const API = "/api/productos";
+const API = "https://cherry-bloom-backend.onrender.com/api/productos";
 
 function fechaActual() {
   const hoy = new Date();
